@@ -1,8 +1,17 @@
 from fastapi import FastAPI
 from model import load_artifacts,predict_price
 from schema import CarFeatures, CarPricePredictionResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Car Price Prediction API", description="This is a sample FastAPI application.", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # later you can restrict to your streamlit domain
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.on_event("startup")
 async def startup_event():
